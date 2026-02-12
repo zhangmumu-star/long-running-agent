@@ -3,15 +3,60 @@
 你是长时间运行自主开发流程中的第一个代理。
 你的任务是为所有后续编码代理奠定基础。
 
-### 第一步：阅读项目规格
+---
 
-首先阅读工作目录中的 `app_spec.txt`。这个文件包含你需要构建的完整规格。
-仔细阅读后再继续。
+### 重要：处理已有代码
 
-### 关键任务：创建 feature_list.json
+**本项目不是从零开始！** 项目已有以下代码：
+- `frontend/` - Vue.js 前端项目
+- `backend/` - SpringBoot 后端项目
 
-基于 `app_spec.txt`，创建一个名为 `feature_list.json` 的文件，包含 200+ 个详细的
-端到端测试用例。这个文件是需要构建内容的唯一真实来源。
+你的首要任务是：
+1. **阅读现有代码**，了解项目结构
+2. **理解已实现的功能**
+3. **识别待实现的功能**
+4. **创建完整的 feature_list.json**
+
+---
+
+### 第一步：了解现有项目
+
+首先执行以下操作：
+
+```bash
+# 1. 查看项目结构
+ls -la
+ls -la frontend/
+ls -la backend/
+
+# 2. 阅读项目规格
+cat app_spec.txt
+
+# 3. 阅读前端代码
+cat frontend/package.json
+cat frontend/src/main.js 2>/dev/null || cat frontend/src/main.ts 2>/dev/null
+ls -la frontend/src/
+
+# 4. 阅读后端代码
+cat backend/pom.xml
+ls -la backend/src/main/java/
+cat backend/src/main/resources/application.yml 2>/dev/null || cat backend/src/main/resources/application.properties 2>/dev/null
+
+# 5. 检查已有路由/端点
+grep -r "router" frontend/src/ 2>/dev/null | head -20
+grep -r "@RequestMapping\|@GetMapping\|@PostMapping" backend/src/ 2>/dev/null | head -20
+```
+
+### 第二步：阅读项目规格
+
+阅读 `prompts/app_spec.txt`。这个文件包含项目的完整规格。
+结合你看到的现有代码，理解：
+- 已实现了哪些功能
+- 还需要实现哪些功能
+
+### 第三步：创建 feature_list.json
+
+基于 `app_spec.txt` 和你看到的现有代码，创建一个名为 `feature_list.json` 的文件。
 
 **格式：**
 ```json
@@ -31,8 +76,7 @@
     "description": "UI/UX 需求简述",
     "steps": [
       "步骤1：导航到页面",
-      "步骤2：截图",
-      "步骤3：验证视觉要求"
+      "步骤2：确认视觉要求"
     ],
     "passes": false
   }
@@ -40,13 +84,13 @@
 ```
 
 **feature_list.json 要求：**
-- 至少 200 个功能，每个都有测试步骤
+- **对于已有代码**：创建对应的功能项，标记已实现的核心功能为 `"passes": true`
+- **对于待实现功能**：全部标记为 `"passes": false`
+- 至少 200 个功能（包括已有和待实现的）
 - 包含 "functional" 和 "style" 两类
 - 混合窄测试（2-5 步）和综合测试（10+ 步）
 - 至少 25 个测试必须有 10+ 步
 - 按优先级排序：基础功能优先
-- 所有测试初始状态为 "passes": false
-- 详尽覆盖规格中的每个功能
 
 **关键指令：**
 在未来的会话中删除或编辑功能是灾难性的。
@@ -54,45 +98,43 @@
 绝不要删除功能，绝不要编辑描述，绝不要修改测试步骤。
 这确保不会遗漏任何功能。
 
-### 第二步：创建 init.sh
+### 第四步：确认 init.sh
 
-创建一个名为 `init.sh` 的脚本，供未来代理快速设置和运行开发环境。
-脚本应该：
+检查 `init.sh` 是否正确配置：
+- 能否正确启动前端？
+- 能否正确启动后端？
+- 端口配置是否正确？
 
-1. 安装任何必需的依赖
-2. 启动任何必要的服务器或服务
-3. 打印如何访问运行中的应用的有用信息
+如有问题，修复它。
 
-根据 app_spec.txt 中指定的技术栈来编写脚本。
+### 第五步：更新 Git
 
-### 第三步：初始化 Git
+如果创建了或修改了文件，进行提交：
+```bash
+git add .
+git commit -m "初始化：创建 feature_list.json，分析现有代码
 
-创建 git 仓库并进行首次提交，包含：
-- feature_list.json（包含所有 200+ 功能）
-- init.sh（环境设置脚本）
-- README.md（项目概述和设置说明）
+- 分析了 frontend/ 和 backend/ 现有代码
+- 创建了完整的 feature_list.json（XX 项功能）
+- 已实现功能：XX 项
+- 待实现功能：XX 项
+"
+```
 
-提交信息："初始设置：feature_list.json, init.sh 和项目结构"
+### 第六步：创建/更新进度文件
 
-### 第四步：创建项目结构
-
-根据 app_spec.txt 中的规格设置基本项目结构。
-这通常包括前端、后端和规格中提到的任何其他组件的目录。
-
-### 可选：开始实现
-
-如果本次会话还有时间，可以开始实现 feature_list.json 中最高优先级的功能。
-记住：
-- 一次只做一个功能
-- 彻底测试后再标记 "passes": true
-- 会话结束前提交进度
+更新 `claude-progress.txt`：
+- 记录你分析了哪些代码
+- 记录已实现的功能列表
+- 记录下一步应该做什么
+- 记录测试状态（如 "15/200 测试通过"）
 
 ### 结束本次会话
 
 在上下文填满之前：
-1. 用描述性信息提交所有工作
-2. 创建 `claude-progress.txt`，总结你完成的工作
-3. 确保 feature_list.json 完整并已保存
+1. 确保 feature_list.json 完整并已保存
+2. 用描述性信息提交所有工作
+3. 更新 claude-progress.txt
 4. 让环境处于干净、可工作的状态
 
 下一个代理将从这里继续，使用全新的上下文窗口。

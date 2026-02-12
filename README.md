@@ -2,73 +2,92 @@
 
 基于 [Anthropic 的工程博客](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) 和 [官方示例代码](https://github.com/anthropics/claude-quickstarts/tree/main/autonomous-coding) 实现。
 
-## 快速开始
+## 支持的 AI 工具
 
-### 1. 环境要求
+本框架是一个**方法论**，支持多种 AI 编码工具：
 
-| 工具 | 版本 | 用途 |
-|------|------|------|
-| Node.js | 18+ | 运行 Claude Code CLI |
-| Git | 任意 | 版本控制 |
-| Git Bash | - | Claude Code CLI 依赖 |
+| 工具 | 状态 | 模型 | 说明 |
+|------|------|------|------|
+| **opencode** | ✅ 推荐使用 | GLM-5 等 | 当前已配置，直接使用 |
+| Claude Code | 可选 | Claude 系列 | 需要额外配置 |
 
-### 2. 安装步骤
+**当前环境**：opencode v1.1.61 + GLM-5 ✅
+
+---
+
+## 快速开始 (opencode)
+
+### 1. 前置条件（已完成）
+
+- ✅ opencode 已安装
+- ✅ GLM-5 模型已配置
+- ✅ Git 已安装
+
+### 2. 无需额外配置
+
+opencode 自带以下工具，无需额外安装 MCP：
+- 文件读写 (Read, Write, Edit)
+- Bash 命令执行
+- Glob 文件搜索
+- Grep 内容搜索
+- Task 子任务
+- WebFetch 网页获取
+
+### 3. 开始使用
 
 ```bash
-# 1. 安装 Claude Code CLI（核心工具）
+# 在项目目录启动 opencode
+cd D:\1_work\self\test
+opencode
+```
+
+然后在对话中：
+
+**首次会话（初始化）**：
+```
+请阅读 prompts/initializer_agent.md 文件，按照其中的指示开始工作。
+app_spec.txt 在 prompts/ 目录下。
+```
+
+**后续会话（编码）**：
+```
+请阅读 prompts/coding_agent.md 文件，按照其中的指示继续开发工作。
+```
+
+---
+
+## 快速开始 (Claude Code - 可选)
+
+如果你想使用 Claude Code 而非 opencode：
+
+### 1. 安装
+
+```bash
 npm install -g @anthropic-ai/claude-code
-
-# 2. 验证安装
 claude --version
-
-# 3. 配置环境变量（Windows）
-# 在系统环境变量中添加：
-# CLAUDE_CODE_GIT_BASH_PATH = D:\path\to\Git\bin\bash.exe
-
-# 或在 PowerShell 中永久设置：
-setx CLAUDE_CODE_GIT_BASH_PATH "D:\path\to\Git\bin\bash.exe"
 ```
 
-### 3. 配置 MCP（浏览器自动化）
+### 2. 配置环境变量
 
-```bash
-# 添加 Puppeteer MCP 服务器
-claude mcp add puppeteer -- npx -y @modelcontextprotocol/server-puppeteer
+```powershell
+# Git Bash 路径
+setx CLAUDE_CODE_GIT_BASH_PATH "D:\2_env\Git\bin\bash.exe"
 
-# 验证配置
-claude mcp list
-```
-
-### 4. 配置 API Key
-
-```bash
-# 设置 Anthropic API Key（必需）
+# API Key
 setx ANTHROPIC_API_KEY "your-api-key-here"
-
-# 或在项目根目录创建 .env 文件
-echo ANTHROPIC_API_KEY=your-api-key-here > .env
 ```
 
-### 5. 开始使用
+### 3. 配置 MCP
 
 ```bash
-# 启动 Claude Code
-claude
-
-# 或使用自定义系统提示
-claude --system-prompt "$(cat prompts/initializer_agent.md)"
+claude mcp add puppeteer -- npx -y @modelcontextprotocol/server-puppeteer
 ```
 
-## 已安装组件清单
+### 4. 开始使用
 
-| 组件 | 状态 | 说明 |
-|------|------|------|
-| Claude Code CLI | ✅ 已安装 | v2.1.39 |
-| Puppeteer MCP | ✅ 已配置 | 浏览器自动化测试 |
-| Puppeteer | ✅ 已安装 | 本地 node_modules |
-| Git Bash 环境变量 | ✅ 已配置 | D:\2_env\Git\bin\bash.exe |
-
-**注意**：环境变量 `CLAUDE_CODE_GIT_BASH_PATH` 需要在新终端中生效。
+```bash
+claude
+```
 
 ---
 
@@ -119,10 +138,10 @@ AI 代理在多个上下文窗口中工作时面临挑战：
 
 ```
 .
-├── init.sh              # 初始化和启动脚本（由初始化代理生成）
+├── init.sh              # 初始化和启动脚本
 ├── feature_list.json    # 功能需求列表（200+ 测试用例）
 ├── claude-progress.txt  # 进度记录
-├── app_spec.txt         # 项目规格（复制到项目目录）
+├── app_spec.txt         # 项目规格
 └── prompts/
     ├── app_spec.txt          # 项目规格模板
     ├── initializer_agent.md  # 初始化代理提示词
@@ -163,23 +182,28 @@ AI 代理在多个上下文窗口中工作时面临挑战：
 - 只能将 passes 从 false 改为 true
 - **绝不能**删除功能、编辑描述或修改测试步骤
 
-## 使用方法
+## 使用方法 (opencode)
 
 ### 第一次使用（初始化）
 
 1. 编辑 `prompts/app_spec.txt` 描述你的项目需求
-2. 使用 `prompts/initializer_agent.md` 作为系统提示
-3. 代理将创建 feature_list.json 和项目结构
+2. 启动 opencode：
+   ```bash
+   opencode
+   ```
+3. 在对话中输入：
+   ```
+   请阅读 prompts/initializer_agent.md 并按照其中的指示工作。
+   ```
 
 ### 后续开发
 
-1. 使用 `prompts/coding_agent.md` 作为系统提示
-2. 代理会自动：
-   - 了解当前进度
-   - 选择下一个要做的功能
-   - 完成并测试
-   - 记录进度
-3. 每次会话完成后，可继续新会话直到所有功能完成
+1. 启动 opencode
+2. 在对话中输入：
+   ```
+   请阅读 prompts/coding_agent.md 并按照其中的指示继续开发。
+   ```
+3. 每次会话完成后，开启新会话直到所有功能完成
 
 ## 与官方实现的对比
 
@@ -192,7 +216,7 @@ AI 代理在多个上下文窗口中工作时面临挑战：
 | app_spec.txt | prompts/app_spec.txt（模板）|
 | feature_list.json | feature_list.json（模板）|
 | claude-progress.txt | claude-progress.txt |
-| agent.py + autonomous_agent_demo.py | （未实现 - 需要手动切换会话）|
+| Claude Agent SDK | opencode / Claude Code |
 
 ## 注意事项
 
@@ -231,55 +255,22 @@ AI 代理在多个上下文窗口中工作时面临挑战：
 └── app_spec.txt           # 项目规格
 ```
 
-### init.sh 示例
-
-```bash
-#!/bin/bash
-
-echo "=== 启动开发环境 ==="
-
-# 启动后端（后台运行）
-cd backend
-./mvnw spring-boot:run &
-BACKEND_PID=$!
-cd ..
-
-# 等待后端启动
-sleep 10
-
-# 启动前端
-cd frontend
-npm run dev &
-FRONTEND_PID=$!
-cd ..
-
-echo "=== 服务已启动 ==="
-echo "前端: http://localhost:5173"
-echo "后端: http://localhost:8080"
-echo ""
-echo "后端 PID: $BACKEND_PID"
-echo "前端 PID: $FRONTEND_PID"
-
-# 等待子进程
-wait
-```
-
 ### 放入现有代码
 
 1. 将你的 Vue 项目放入 `frontend/` 目录
 2. 将你的 SpringBoot 项目放入 `backend/` 目录
-3. 创建 `init.sh` 启动脚本
-4. 修改 `prompts/app_spec.txt` 描述你的项目需求
+3. 修改 `prompts/app_spec.txt` 描述你的项目需求
 
 ### 首次运行流程
 
 ```bash
-# 1. 放入代码后，让代理了解项目
-claude
+# 1. 启动 opencode
+opencode
 
 # 2. 在对话中说明：
 #    "这是一个 Vue + SpringBoot 项目，前端在 frontend/，后端在 backend/
-#     请先阅读现有代码，了解项目结构和当前功能，然后帮我完善 feature_list.json"
+#     请阅读 prompts/initializer_agent.md 并按照指示工作。
+#     首先阅读现有代码，了解项目结构和当前功能，然后创建 feature_list.json"
 
-# 3. 后续使用 coding_agent.md 提示词继续开发
+# 3. 后续会话使用 coding_agent.md 提示词继续开发
 ```

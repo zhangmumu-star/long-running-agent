@@ -6,6 +6,7 @@
 
 ## 项目信息
 
+- **AI 工具**: opencode v1.1.61 + GLM-5
 - **技术栈**: Vue.js (前端) + SpringBoot (后端)
 - **前端端口**: 5173
 - **后端端口**: 8080
@@ -25,26 +26,26 @@
 - 创建项目结构
 - 初始化 git 仓库
 - 创建框架文件（prompts, feature_list.json, init.sh）
-- 配置 Claude Code CLI (v2.1.39)
-- 配置 Puppeteer MCP（浏览器自动化测试）
+- 配置 opencode + GLM-5 环境
 - 更新 init.sh 支持 Vue + SpringBoot
 - 更新 app_spec.txt 模板
+- 更新文档支持 opencode
 
 **环境状态**：
-- ✅ Claude Code CLI 已安装
-- ✅ Puppeteer MCP 已配置
-- ✅ Git Bash 环境变量已设置
-- ⏳ 等待设置 ANTHROPIC_API_KEY
+- ✅ opencode v1.1.61 已安装
+- ✅ GLM-5 已配置
+- ✅ Git 已安装
+- ✅ Node.js v22.14.0 已安装
+- ✅ Java v17.0.0.1 已安装
 - ⏳ 等待放入现有代码
 
 **测试状态**：0/0（等待初始化代理创建功能列表）
 
 **下一步**：
-1. 设置 ANTHROPIC_API_KEY 环境变量
-2. 将 Vue 前端代码放入 `frontend/` 目录
-3. 将 SpringBoot 后端代码放入 `backend/` 目录
-4. 修改 `prompts/app_spec.txt` 描述项目需求
-5. 使用 initializer_agent.md 提示词开始首次会话
-6. 初始化代理将阅读现有代码并创建详细的 feature_list.json
+1. 将 Vue 前端代码放入 `frontend/` 目录
+2. 将 SpringBoot 后端代码放入 `backend/` 目录
+3. 修改 `prompts/app_spec.txt` 描述项目需求
+4. 运行 `opencode` 开始首次会话
+5. 使用 initializer_agent.md 提示词创建 feature_list.json
 
 ---
