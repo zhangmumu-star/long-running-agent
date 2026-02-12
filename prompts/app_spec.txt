@@ -1,0 +1,92 @@
+<project_specification>
+  <project_name>[项目名称]</project_name>
+
+  <overview>
+    [项目概述：描述你想要构建的应用程序，包括主要功能、目标用户和核心价值]
+  </overview>
+
+  <technology_stack>
+    <frontend>
+      <framework>[前端框架，如：React with Vite, Vue.js, Next.js]</framework>
+      <styling>[样式方案，如：Tailwind CSS, CSS Modules, Styled Components]</styling>
+      <state_management>[状态管理，如：React hooks, Redux, Zustand]</state_management>
+      <port>[前端端口，如：3000]</port>
+    </frontend>
+    <backend>
+      <runtime>[后端运行时，如：Node.js with Express, Python FastAPI, Go Gin]</runtime>
+      <database>[数据库，如：SQLite, PostgreSQL, MongoDB]</database>
+    </backend>
+    <communication>
+      <api>[API 风格，如：RESTful endpoints, GraphQL]</api>
+    </communication>
+  </technology_stack>
+
+  <core_features>
+    <feature_1>
+      - 功能描述 1
+      - 功能描述 2
+      - 功能描述 3
+    </feature_1>
+
+    <feature_2>
+      - 功能描述 1
+      - 功能描述 2
+    </feature_2>
+
+    <!-- 添加更多功能分类 -->
+  </core_features>
+
+  <ui_layout>
+    <main_structure>
+      - 主要布局描述
+      - 导航结构
+      - 响应式断点
+    </main_structure>
+
+    <sidebar>
+      - 侧边栏内容
+    </sidebar>
+
+    <main_area>
+      - 主区域内容
+    </main_area>
+  </ui_layout>
+
+  <design_system>
+    <color_palette>
+      - 主色调
+      - 背景色
+      - 文字色
+      - 边框色
+    </color_palette>
+
+    <typography>
+      - 字体选择
+      - 标题样式
+      - 正文样式
+    </typography>
+
+    <components>
+      - 按钮样式
+      - 输入框样式
+      - 卡片样式
+    </components>
+  </design_system>
+
+  <success_criteria>
+    <functionality>
+      - 功能标准 1
+      - 功能标准 2
+    </functionality>
+
+    <user_experience>
+      - 用户体验标准 1
+      - 用户体验标准 2
+    </user_experience>
+
+    <technical_quality>
+      - 技术质量标准 1
+      - 技术质量标准 2
+    </technical_quality>
+  </success_criteria>
+</project_specification>

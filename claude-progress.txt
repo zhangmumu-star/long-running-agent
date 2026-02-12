@@ -1,50 +1,24 @@
 # 项目进度记录
 
-此文件记录代理在各次会话中的工作进度。
-
-## 格式说明
-
-每次会话结束后，代理应在此记录：
-- 完成了什么工作
-- 遇到了什么问题
-- 下一步计划做什么
-- 任何需要注意的事项
+此文件记录代理在各次会话中的工作进度。每次新会话开始时，编码代理会阅读此文件了解项目状态。
 
 ---
 
 ## 进度历史
 
-### [会话 1] - 2026-02-12
+### [会话 1] - 初始化
 
-**状态**：框架初始化完成
+**状态**：项目初始化完成
 
 **完成内容**：
-- 创建项目目录结构
+- 创建项目结构
 - 初始化 git 仓库
-- 创建 init.sh 初始化脚本模板
-- 创建 feature_list.json 功能列表模板
-- 创建 claude-progress.txt 进度记录文件
-- 创建 initializer_agent.md 初始化代理提示词
-- 创建 coding_agent.md 编码代理提示词
-- 创建 README.md 使用说明
-- 完成初始 git commit
+- 创建框架文件（prompts, feature_list.json, init.sh）
 
-**文件结构**：
-```
-.
-├── .gitignore
-├── README.md
-├── claude-progress.txt
-├── feature_list.json
-├── init.sh
-└── prompts/
-    ├── coding_agent.md
-    └── initializer_agent.md
-```
+**测试状态**：0/0（等待初始化代理创建功能列表）
 
 **下一步**：
-- 根据具体项目需求，使用 initializer_agent.md 提示词定义功能列表
-- 使用 coding_agent.md 提示词开始增量开发
+- 使用 initializer_agent.md 提示词开始首次会话
+- 初始化代理将创建详细的 feature_list.json
 
 ---
-

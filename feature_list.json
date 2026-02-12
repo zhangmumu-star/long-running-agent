@@ -1,36 +1,25 @@
-{
-  "project_name": "项目名称",
-  "description": "项目描述",
-  "features": [
-    {
-      "id": "F001",
-      "category": "functional",
-      "priority": "high",
-      "description": "功能描述：用户可以执行某操作",
-      "steps": [
-        "步骤1：描述测试步骤",
-        "步骤2：描述测试步骤",
-        "步骤3：验证预期结果"
-      ],
-      "passes": false,
-      "notes": ""
-    }
-  ],
-  "instructions": {
-    "for_coding_agent": [
-      "1. 每次会话开始时，运行 pwd 确认工作目录",
-      "2. 读取 claude-progress.txt 和 git log 了解最近的工作",
-      "3. 读取此文件，选择优先级最高且 passes=false 的功能",
-      "4. 一次只实现一个功能，完成后进行端到端测试",
-      "5. 测试通过后，将 passes 设为 true",
-      "6. 提交 git 并更新 claude-progress.txt",
-      "7. 不要删除或修改测试步骤，这会导致功能缺失或 bug"
+[
+  {
+    "category": "functional",
+    "description": "示例：用户可以创建新的项目",
+    "steps": [
+      "步骤1：导航到项目列表页面",
+      "步骤2：点击'新建项目'按钮",
+      "步骤3：填写项目名称和描述",
+      "步骤4：点击'创建'按钮",
+      "步骤5：验证项目已添加到列表中"
     ],
-    "for_testing": [
-      "必须进行端到端测试，不仅仅是单元测试",
-      "像真实用户一样测试功能",
-      "使用浏览器自动化工具进行 web 应用测试",
-      "测试失败时必须修复后再标记为通过"
-    ]
+    "passes": false
+  },
+  {
+    "category": "style",
+    "description": "示例：按钮样式符合设计规范",
+    "steps": [
+      "步骤1：导航到包含按钮的页面",
+      "步骤2：截图",
+      "步骤3：验证按钮有正确的圆角和阴影",
+      "步骤4：验证悬停状态有正确的过渡效果"
+    ],
+    "passes": false
   }
-}
+]
