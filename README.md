@@ -2,6 +2,76 @@
 
 基于 [Anthropic 的工程博客](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) 和 [官方示例代码](https://github.com/anthropics/claude-quickstarts/tree/main/autonomous-coding) 实现。
 
+## 快速开始
+
+### 1. 环境要求
+
+| 工具 | 版本 | 用途 |
+|------|------|------|
+| Node.js | 18+ | 运行 Claude Code CLI |
+| Git | 任意 | 版本控制 |
+| Git Bash | - | Claude Code CLI 依赖 |
+
+### 2. 安装步骤
+
+```bash
+# 1. 安装 Claude Code CLI（核心工具）
+npm install -g @anthropic-ai/claude-code
+
+# 2. 验证安装
+claude --version
+
+# 3. 配置环境变量（Windows）
+# 在系统环境变量中添加：
+# CLAUDE_CODE_GIT_BASH_PATH = D:\path\to\Git\bin\bash.exe
+
+# 或在 PowerShell 中永久设置：
+setx CLAUDE_CODE_GIT_BASH_PATH "D:\path\to\Git\bin\bash.exe"
+```
+
+### 3. 配置 MCP（浏览器自动化）
+
+```bash
+# 添加 Puppeteer MCP 服务器
+claude mcp add puppeteer -- npx -y @modelcontextprotocol/server-puppeteer
+
+# 验证配置
+claude mcp list
+```
+
+### 4. 配置 API Key
+
+```bash
+# 设置 Anthropic API Key（必需）
+setx ANTHROPIC_API_KEY "your-api-key-here"
+
+# 或在项目根目录创建 .env 文件
+echo ANTHROPIC_API_KEY=your-api-key-here > .env
+```
+
+### 5. 开始使用
+
+```bash
+# 启动 Claude Code
+claude
+
+# 或使用自定义系统提示
+claude --system-prompt "$(cat prompts/initializer_agent.md)"
+```
+
+## 已安装组件清单
+
+| 组件 | 状态 | 说明 |
+|------|------|------|
+| Claude Code CLI | ✅ 已安装 | v2.1.39 |
+| Puppeteer MCP | ✅ 已配置 | 浏览器自动化测试 |
+| Puppeteer | ✅ 已安装 | 本地 node_modules |
+| Git Bash 环境变量 | ✅ 已配置 | D:\2_env\Git\bin\bash.exe |
+
+**注意**：环境变量 `CLAUDE_CODE_GIT_BASH_PATH` 需要在新终端中生效。
+
+---
+
 ## 核心问题
 
 AI 代理在多个上下文窗口中工作时面临挑战：
@@ -136,3 +206,80 @@ AI 代理在多个上下文窗口中工作时面临挑战：
 
 - [Anthropic 工程博客：Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
 - [GitHub: claude-quickstarts/autonomous-coding](https://github.com/anthropics/claude-quickstarts/tree/main/autonomous-coding)
+
+---
+
+## Vue + SpringBoot 项目配置
+
+如果你的项目是 Vue 前端 + SpringBoot 后端分离架构，按以下方式配置：
+
+### 项目目录结构
+
+```
+.
+├── frontend/              # Vue 项目
+│   ├── src/
+│   ├── package.json
+│   └── vite.config.js
+├── backend/               # SpringBoot 项目
+│   ├── src/
+│   ├── pom.xml
+│   └── ...
+├── init.sh                # 启动脚本
+├── feature_list.json      # 功能列表
+├── claude-progress.txt    # 进度记录
+└── app_spec.txt           # 项目规格
+```
+
+### init.sh 示例
+
+```bash
+#!/bin/bash
+
+echo "=== 启动开发环境 ==="
+
+# 启动后端（后台运行）
+cd backend
+./mvnw spring-boot:run &
+BACKEND_PID=$!
+cd ..
+
+# 等待后端启动
+sleep 10
+
+# 启动前端
+cd frontend
+npm run dev &
+FRONTEND_PID=$!
+cd ..
+
+echo "=== 服务已启动 ==="
+echo "前端: http://localhost:5173"
+echo "后端: http://localhost:8080"
+echo ""
+echo "后端 PID: $BACKEND_PID"
+echo "前端 PID: $FRONTEND_PID"
+
+# 等待子进程
+wait
+```
+
+### 放入现有代码
+
+1. 将你的 Vue 项目放入 `frontend/` 目录
+2. 将你的 SpringBoot 项目放入 `backend/` 目录
+3. 创建 `init.sh` 启动脚本
+4. 修改 `prompts/app_spec.txt` 描述你的项目需求
+
+### 首次运行流程
+
+```bash
+# 1. 放入代码后，让代理了解项目
+claude
+
+# 2. 在对话中说明：
+#    "这是一个 Vue + SpringBoot 项目，前端在 frontend/，后端在 backend/
+#     请先阅读现有代码，了解项目结构和当前功能，然后帮我完善 feature_list.json"
+
+# 3. 后续使用 coding_agent.md 提示词继续开发
+```
