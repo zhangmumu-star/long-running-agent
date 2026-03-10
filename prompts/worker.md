@@ -139,6 +139,8 @@ git diff --name-only | grep -E "^core/|^prompts/^templates/"
 
 4. **不要继续**：等待用户确认后再继续
 
+5. 因为可能在自动运行，如果用户三分钟未确认则回滚当前的任务并结束任务，自动运行会开启下一次回话去实现任务
+
 ---
 
 ## 步骤 1：了解状态（必须执行）
@@ -156,7 +158,7 @@ ls -la
 cat core/config.json
 
 # 4. 读取任务规格
-cat core/task_spec.md
+cat prompts/task_spec.md
 
 # 5. 读取功能列表（前 50 项）
 head -100 core/feature_list.json
@@ -164,15 +166,20 @@ head -100 core/feature_list.json
 # 6. 读取进度记录
 cat core/progress.md
 
-# 7. 检查 Git 历史
+# 7. 读取已知问题（重要！避免重复错误）
+cat core/known_issues.md
+
+# 8. 检查 Git 历史
 git log --oneline -10
 
-# 8. 统计剩余任务
+# 9. 统计剩余任务
 grep -c '"passes": false' core/feature_list.json
 grep -c '"passes": true' core/feature_list.json
 ```
 
-**理解任务规格至关重要** - 它包含你正在完成的任务的完整需求。
+**理解任务规格和已知问题至关重要**：
+- 任务规格包含你正在完成的任务的完整需求
+- 已知问题包含之前遇到的问题和规避方法，**必须阅读以避免重复错误**
 
 ---
 
@@ -192,7 +199,29 @@ grep -c '"passes": true' core/feature_list.json
 
 1. **立即**将该功能标记为 `passes: false`
 2. 在 `core/progress.md` 记录问题
-3. **在继续新功能之前修复所有问题**
+3. **在 `core/known_issues.md` 记录问题和规避方法**（重要！）
+4. **在继续新功能之前修复所有问题**
+
+### 如何记录问题到 known_issues.md
+
+```markdown
+## [ISS-XXX] 问题标题
+
+**状态**：open
+**发现时间**：{当前日期}
+**发现于功能**：{功能ID}
+**影响范围**：描述影响
+
+### 问题描述
+详细描述遇到的问题
+
+### 问题原因
+分析问题原因（如果已知）
+
+### 规避方法
+1. 具体规避步骤
+2. 注意事项
+```
 
 ### 常见问题类型
 

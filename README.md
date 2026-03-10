@@ -79,9 +79,10 @@ AI 代理在多个上下文窗口中工作时面临挑战：
 | 文件 | 作用 | 谁可以修改 |
 |------|------|------------|
 | `core/config.json` | 任务配置 | 仅 Initializer Agent |
-| `core/task_spec.md` | 任务规格说明 | 仅 Initializer Agent |
+| `prompts/task_spec.md` | 任务规格说明 | 仅 Initializer Agent |
 | `core/feature_list.json` | 功能列表 | Worker Agent **只能改 passes 字段** |
 | `core/progress.md` | 进度记录 | Worker Agent 每次会话更新 |
+| `core/known_issues.md` | 已知问题记录 | Worker Agent 遇到问题时更新 |
 
 ---
 
