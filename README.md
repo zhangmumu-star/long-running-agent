@@ -197,7 +197,8 @@ lrf-test-template-01/
         ├── quick-start.md      # 快速开始
         ├── create-template.md  # 创建自定义模板
         ├── best-practices.md   # 最佳实践
-        └── boundaries.md       # 边界限制详解
+        ├── boundaries.md       # 边界限制详解
+        └── auto-run.md         # 自动化运行指南
 ```
 
 ---
@@ -210,7 +211,37 @@ lrf-test-template-01/
 | [创建自定义模板](docs/guides/create-template.md) | 如何创建自己的任务模板 | 需要自定义任务的用户 |
 | [最佳实践](docs/guides/best-practices.md) | 使用技巧和常见问题 | 所有用户 |
 | [边界限制详解](docs/guides/boundaries.md) | 为什么需要边界、如何遵守 | 所有用户 |
+| [自动化运行指南](docs/guides/auto-run.md) | 自动化脚本使用方法 | 想要自动运行的用户 |
 | [理论翻译](docs/theory/长时间运行代理框架翻译.md) | Anthropic 原文翻译 | 想深入了解的用户 |
+
+---
+
+## 自动化运行
+
+如果不想手动输入提示词触发每次工作会话，可以使用自动化脚本：
+
+```bash
+# 基本使用
+./scripts/auto-run.sh
+
+# 指定项目路径
+./scripts/auto-run.sh /path/to/project
+
+# 自定义参数
+MAX_ITERATIONS=100 DELAY_SECONDS=10 ./scripts/auto-run.sh
+```
+
+**脚本能力**：
+
+| 能力 | 说明 |
+|------|------|
+| 循环调用 opencode | 每次会话独立，避免上下文累积 |
+| 进度检查 | 自动检查 feature_list.json 中的任务完成情况 |
+| 无进展检测 | 连续 N 次无进展自动停止 |
+| 日志记录 | 带时间戳的彩色输出 |
+| 优雅退出 | Ctrl+C 时显示当前进度 |
+
+**详细文档**：[自动化运行指南](docs/guides/auto-run.md)
 
 ---
 
