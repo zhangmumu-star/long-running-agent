@@ -1,0 +1,35 @@
+{
+  "name": "research",
+  "display_name": "研究任务",
+  "description": "适用于文献调研、实验分析和研究报告任务",
+  "category": "research",
+  "version": "1.0.0",
+  "validation": {
+    "methods": ["checklist", "peer-review"],
+    "strictness": "moderate",
+    "requires_manual": true
+  },
+  "features": {
+    "suggested_count": 80,
+    "categories": ["literature", "methodology", "experiment", "analysis", "writing"],
+    "priority_levels": ["high", "medium", "low"]
+  },
+  "structure": {
+    "literature_dir": "literature/",
+    "experiments_dir": "experiments/",
+    "notes_dir": "notes/",
+    "report_dir": "report/"
+  },
+  "workflow": {
+    "tools": ["文献管理工具", "数据分析工具", "文档编辑器"],
+    "inputs": ["研究问题", "文献资料", "实验数据"],
+    "outputs": ["研究报告", "实验记录", "参考文献"]
+  },
+  "constraints": {
+    "can_modify_passes_only": true,
+    "one_feature_per_session": true,
+    "must_verify_before_mark": true,
+    "must_commit_before_exit": true,
+    "requires_citations": true
+  }
+}

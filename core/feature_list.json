@@ -1,0 +1,25 @@
+[
+  {
+    "id": "F001",
+    "category": "functional",
+    "priority": "high",
+    "description": "示例功能：描述这个功能做什么以及如何验证",
+    "steps": [
+      "步骤1：执行操作",
+      "步骤2：检查结果",
+      "步骤3：确认功能正常"
+    ],
+    "passes": false
+  },
+  {
+    "id": "F002",
+    "category": "style",
+    "priority": "medium",
+    "description": "示例样式：描述样式要求",
+    "steps": [
+      "步骤1：查看界面",
+      "步骤2：确认样式符合要求"
+    ],
+    "passes": false
+  }
+]

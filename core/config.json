@@ -1,0 +1,27 @@
+{
+  "task": {
+    "name": "",
+    "type": "",
+    "description": "",
+    "created_at": ""
+  },
+  "template": {
+    "name": "",
+    "version": ""
+  },
+  "paths": {
+    "feature_list": "core/feature_list.json",
+    "progress": "core/progress.md",
+    "task_spec": "core/task_spec.md"
+  },
+  "validation": {
+    "method": "",
+    "auto_verify": true
+  },
+  "constraints": {
+    "can_modify_passes_only": true,
+    "one_feature_per_session": true,
+    "must_verify_before_mark": true,
+    "must_commit_before_exit": true
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "web-development",
+  "display_name": "Web 开发",
+  "description": "适用于前后端 Web 应用开发任务",
+  "category": "development",
+  "version": "1.0.0",
+  "validation": {
+    "methods": ["browser-automation", "api-testing", "unit-tests"],
+    "strictness": "strict",
+    "requires_manual": false
+  },
+  "features": {
+    "suggested_count": 200,
+    "categories": ["functional", "style", "performance", "security", "accessibility"],
+    "priority_levels": ["high", "medium", "low"]
+  },
+  "structure": {
+    "frontend_dir": "frontend/",
+    "backend_dir": "backend/",
+    "frontend_port": 5173,
+    "backend_port": 8080
+  },
+  "workflow": {
+    "tools": ["Node.js", "npm/pnpm", "后端运行时"],
+    "inputs": ["需求文档", "设计稿", "API 规格"],
+    "outputs": ["可运行的 Web 应用"]
+  },
+  "constraints": {
+    "can_modify_passes_only": true,
+    "one_feature_per_session": true,
+    "must_verify_before_mark": true,
+    "must_commit_before_exit": true,
+    "end_to_end_test_required": true
+  }
+}

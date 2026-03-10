@@ -1,0 +1,35 @@
+{
+  "name": "data-analysis",
+  "display_name": "数据分析",
+  "description": "适用于数据处理、分析和可视化任务",
+  "category": "analysis",
+  "version": "1.0.0",
+  "validation": {
+    "methods": ["output-check", "script-execution"],
+    "strictness": "strict",
+    "requires_manual": false
+  },
+  "features": {
+    "suggested_count": 100,
+    "categories": ["data-processing", "visualization", "reporting", "validation"],
+    "priority_levels": ["high", "medium", "low"]
+  },
+  "structure": {
+    "data_dir": "data/",
+    "scripts_dir": "scripts/",
+    "output_dir": "output/",
+    "notebooks_dir": "notebooks/"
+  },
+  "workflow": {
+    "tools": ["Python", "Jupyter", "Pandas", "Matplotlib/Seaborn"],
+    "inputs": ["原始数据文件", "数据字典", "分析需求"],
+    "outputs": ["分析报告", "可视化图表", "处理后的数据"]
+  },
+  "constraints": {
+    "can_modify_passes_only": true,
+    "one_feature_per_session": true,
+    "must_verify_before_mark": true,
+    "must_commit_before_exit": true,
+    "output_verification_required": true
+  }
+}

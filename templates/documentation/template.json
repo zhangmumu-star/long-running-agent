@@ -1,0 +1,34 @@
+{
+  "name": "documentation",
+  "display_name": "文档编写",
+  "description": "适用于技术文档、教程和知识库编写任务",
+  "category": "documentation",
+  "version": "1.0.0",
+  "validation": {
+    "methods": ["checklist", "link-check", "spell-check"],
+    "strictness": "moderate",
+    "requires_manual": true
+  },
+  "features": {
+    "suggested_count": 60,
+    "categories": ["content", "structure", "formatting", "examples", "media"],
+    "priority_levels": ["high", "medium", "low"]
+  },
+  "structure": {
+    "docs_dir": "docs/",
+    "images_dir": "docs/images/",
+    "templates_dir": "templates/"
+  },
+  "workflow": {
+    "tools": ["Markdown 编辑器", "截图工具", "图表工具"],
+    "inputs": ["产品规格", "功能说明", "示例代码"],
+    "outputs": ["用户文档", "API 文档", "教程"]
+  },
+  "constraints": {
+    "can_modify_passes_only": true,
+    "one_feature_per_session": true,
+    "must_verify_before_mark": true,
+    "must_commit_before_exit": true,
+    "links_must_work": true
+  }
+}

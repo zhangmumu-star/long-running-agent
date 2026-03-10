@@ -1,151 +1,230 @@
 # 快速设置指南
 
-## 当前环境状态
+## 环境要求
 
-| 组件 | 状态 | 说明 |
-|------|------|------|
-| opencode | ✅ v1.1.61 | 已安装，已配置 GLM-5 |
-| Git | ✅ | 已安装 |
-| Node.js | ✅ v22.14.0 | 已安装 |
-| Java | ✅ v17.0.0.1 | 已安装 |
-
-**无需额外配置，可以直接使用！**
+| 组件 | 要求 |
+|------|------|
+| opencode | v1.1.61+ |
+| Git | 任意版本 |
+| Node.js | v18+（如需 Web 开发模板）|
 
 ---
 
-## 开始使用 opencode
+## 使用步骤
 
-### 1. 放入现有代码
+### 步骤 1：复制框架
+
+将整个目录复制到你的项目位置：
 
 ```bash
-# 将你的 Vue 项目放入 frontend 目录
-cp -r /path/to/your/vue-project/* frontend/
-
-# 将你的 SpringBoot 项目放入 backend 目录
-cp -r /path/to/your/springboot-project/* backend/
+cp -r lrf-test-template-01 my-project
+cd my-project
 ```
 
-### 2. 更新项目规格
-
-编辑 `prompts/app_spec.txt`，填写：
-- 项目名称和概述
-- 已实现的功能
-- 待实现的功能
-- API 端点
-- UI 布局要求
-
-### 3. 测试启动脚本
+### 步骤 2：启动 opencode
 
 ```bash
-# 在 Git Bash 中运行
-./init.sh
-
-# 或分别启动
-cd frontend && npm run dev
-cd backend && ./mvnw spring-boot:run
-```
-
-### 4. 开始开发
-
-```bash
-# 启动 opencode
 opencode
 ```
 
-**首次会话**（初始化）：
+### 步骤 3：初始化（首次会话）
+
+在对话中输入：
+
 ```
-请阅读 prompts/initializer_agent.md 文件，按照其中的指示开始工作。
-项目规格在 prompts/app_spec.txt 中。
-这是一个 Vue + SpringBoot 项目，前端在 frontend/，后端在 backend/。
-请先阅读现有代码，了解项目结构和当前功能，然后创建 feature_list.json。
+请阅读 prompts/initializer.md 并按照其中的指示开始工作。
 ```
 
-**后续会话**（编码）：
+代理将执行：
+1. 检查现有配置
+2. 询问任务类型
+3. 引导选择模板
+4. 创建功能列表
+
+### 步骤 4：工作（后续会话）
+
+每次新会话输入：
+
 ```
-请阅读 prompts/coding_agent.md 文件，按照其中的指示继续开发工作。
+请阅读 prompts/worker.md 并按照其中的指示继续工作。
 ```
+
+代理将执行：
+1. 了解当前状态
+2. 验证已有功能
+3. 选择一个新功能
+4. 实现并验证
+5. 提交进度
 
 ---
 
-## opencode 可用工具
+## 可用模板
 
-opencode 自带以下工具，无需额外安装：
+### Web 开发 (`web-development`)
 
-| 工具 | 用途 |
-|------|------|
-| Read | 读取文件内容 |
-| Write | 写入文件 |
-| Edit | 编辑文件（字符串替换） |
-| Bash | 执行 shell 命令 |
-| Glob | 文件模式匹配搜索 |
-| Grep | 文件内容搜索 |
-| Task | 启动子任务代理 |
-| WebFetch | 获取网页内容 |
-| TodoWrite | 任务列表管理 |
+适用于前后端分离的 Web 应用开发。
+
+**特点**：
+- 支持浏览器自动化验证
+- 前后端分离结构
+- 200+ 功能建议
+
+**使用**：
+```
+我选择 web-development 模板
+项目是：[描述你的项目]
+```
+
+### 数据分析 (`data-analysis`)
+
+适用于数据处理、分析和可视化任务。
+
+**特点**：
+- 输出文件验证
+- Python 为主
+- 100+ 功能建议
+
+**使用**：
+```
+我选择 data-analysis 模板
+任务是：[描述你的分析任务]
+```
+
+### 研究任务 (`research`)
+
+适用于文献调研、实验分析和研究报告。
+
+**特点**：
+- 检查清单验证
+- 需要人工审核
+- 80+ 功能建议
+
+**使用**：
+```
+我选择 research 模板
+研究主题是：[描述你的研究主题]
+```
+
+### 文档编写 (`documentation`)
+
+适用于技术文档、教程和知识库。
+
+**特点**：
+- 链接检查
+- 格式验证
+- 60+ 功能建议
+
+**使用**：
+```
+我选择 documentation 模板
+文档类型是：[描述文档类型]
+```
+
+### 产品需求拆解 (`product-requirements`)
+
+适用于将产品需求拆解为功能列表、技术方案和任务。
+
+**特点**：
+- 需求覆盖度检查
+- 人工评审
+- 80+ 功能建议
+
+**使用**：
+```
+我选择 product-requirements 模板
+产品是：[描述产品需求]
+```
+
+### 自定义 (`custom`)
+
+适用于其他类型的任务。
+
+**使用**：
+```
+我需要创建自定义模板
+```
+
+然后按照向导提示操作。
 
 ---
 
-## 如果想使用 Claude Code（可选）
+## 工作流程
 
-### 1. 安装
-
-```bash
-npm install -g @anthropic-ai/claude-code
 ```
-
-### 2. 配置环境变量
-
-```powershell
-# Git Bash 路径
-setx CLAUDE_CODE_GIT_BASH_PATH "D:\2_env\Git\bin\bash.exe"
-
-# API Key（使用 Claude 需要）
-setx ANTHROPIC_API_KEY "your-api-key-here"
-```
-
-### 3. 配置 MCP（浏览器自动化）
-
-```bash
-claude mcp add puppeteer -- npx -y @modelcontextprotocol/server-puppeteer
-```
-
-### 4. 开始使用
-
-```bash
-claude
+┌─────────────────┐
+│   首次会话       │
+│ initializer.md  │
+├─────────────────┤
+│ • 选择模板       │
+│ • 填写规格       │
+│ • 创建功能列表   │
+└────────┬────────┘
+         │
+         ▼
+┌─────────────────┐
+│   后续会话       │
+│   worker.md     │
+├─────────────────┤
+│ • 了解状态       │
+│ • 验证已有功能   │
+│ • 实现一个功能   │
+│ • 验证完成       │
+│ • 提交进度       │
+└────────┬────────┘
+         │
+         ▼
+    ┌────────┐
+    │ 完成？  │
+    └───┬────┘
+        │
+   No ──┴── Yes ──► 项目完成
+    │
+    ▼
+  新会话继续
 ```
 
 ---
 
 ## 常见问题
 
-### Q: opencode 和 Claude Code 有什么区别？
+### Q: 如何查看当前进度？
 
-| 特性 | opencode | Claude Code |
-|------|----------|-------------|
-| 模型 | GLM-5 等 | Claude 系列 |
-| MCP | 不需要 | 需要 |
-| 浏览器测试 | 通过 Bash + curl | Puppeteer MCP |
-| 配置复杂度 | 低 | 中等 |
+```bash
+# 查看进度文件
+cat core/progress.md
 
-### Q: 如何选择？
+# 统计完成情况
+grep -c '"passes": true' core/feature_list.json
+grep -c '"passes": false' core/feature_list.json
+```
 
-- **使用 opencode**：如果已配置好 GLM-5，无需额外配置
-- **使用 Claude Code**：如果需要 Claude 模型或 Puppeteer 自动化测试
+### Q: 如何恢复之前的工作？
 
-### Q: 浏览器测试怎么做？
+每次会话开始时，代理会自动读取 `core/progress.md` 和 git 历史了解进度。
 
-opencode 可以通过以下方式测试：
-1. 启动开发服务器
-2. 使用 `curl` 测试 API
-3. 手动在浏览器中验证 UI
-4. 或使用 Playwright/Puppeteer 脚本
+### Q: 功能列表可以修改吗？
+
+只能修改 `passes` 字段。禁止删除功能、修改描述或步骤。
+
+### Q: 如何处理发现的问题？
+
+如果发现已有功能有问题：
+1. 将该功能标记为 `passes: false`
+2. 在 progress.md 记录问题
+3. 在继续新功能前修复
+
+### Q: 会话中断了怎么办？
+
+没关系，框架设计就是为了处理会话中断：
+1. 代码已提交到 git
+2. 进度已记录在 progress.md
+3. 下次会话从中断处继续
 
 ---
 
 ## 下一步
 
-1. ✅ 环境已就绪
-2. ⏳ 放入现有代码到 `frontend/` 和 `backend/`
-3. ⏳ 更新 `prompts/app_spec.txt`
-4. ⏳ 运行 `opencode` 开始开发
+1. ✅ 复制框架到项目目录
+2. ⏳ 启动 opencode
+3. ⏳ 运行 initializer.md
+4. ⏳ 开始工作

@@ -1,0 +1,34 @@
+{
+  "name": "product-requirements",
+  "display_name": "产品需求拆解",
+  "description": "适用于将产品需求拆解为详细功能列表和技术方案",
+  "category": "planning",
+  "version": "1.0.0",
+  "validation": {
+    "methods": ["checklist", "coverage-check", "review"],
+    "strictness": "moderate",
+    "requires_manual": true
+  },
+  "features": {
+    "suggested_count": 80,
+    "categories": ["requirement-analysis", "feature-breakdown", "technical-design", "priority-assessment", "risk-evaluation"],
+    "priority_levels": ["high", "medium", "low"]
+  },
+  "structure": {
+    "input_dir": "input/",
+    "output_dir": "output/",
+    "docs_dir": "docs/"
+  },
+  "workflow": {
+    "tools": ["文档编辑器", "流程图工具", "表格工具"],
+    "inputs": ["产品需求文档", "用户故事", "功能描述"],
+    "outputs": ["功能列表", "技术方案", "任务拆分", "风险评估"]
+  },
+  "constraints": {
+    "can_modify_passes_only": true,
+    "one_feature_per_session": true,
+    "must_verify_before_mark": true,
+    "must_commit_before_exit": true,
+    "require_traceability": true
+  }
+}
