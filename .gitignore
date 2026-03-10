@@ -33,3 +33,6 @@ target/
 
 # 验证截图目录
 verification/
+
+# 沙盒目录（AI 创建的临时脚本和文件）
+.sandbox/

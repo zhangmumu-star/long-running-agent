@@ -262,6 +262,10 @@ main() {
         log_info "启动 opencode..."
         echo ""
         
+        # 设置自动运行环境变量（供 worker.md 检测）
+        export AUTO_RUN_MODE=true
+        export PROTECTED_FILES="core/config.json:core/feature_list.json:prompts/:templates/"
+        
         # 直接运行 opencode，不调用其他脚本
         if opencode run "$WORKER_PROMPT"; then
             log_success "本次迭代完成"

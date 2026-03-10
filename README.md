@@ -211,6 +211,7 @@ lrf-test-template-01/
 | [创建自定义模板](docs/guides/create-template.md) | 如何创建自己的任务模板 | 需要自定义任务的用户 |
 | [最佳实践](docs/guides/best-practices.md) | 使用技巧和常见问题 | 所有用户 |
 | [边界限制详解](docs/guides/boundaries.md) | 为什么需要边界、如何遵守 | 所有用户 |
+| [边界保护实现](docs/guides/protection-implementation.md) | 三重保护机制的实现方案 | 想了解技术细节的用户 |
 | [自动化运行指南](docs/guides/auto-run.md) | 自动化脚本使用方法 | 想要自动运行的用户 |
 | [理论翻译](docs/theory/长时间运行代理框架翻译.md) | Anthropic 原文翻译 | 想深入了解的用户 |
 
