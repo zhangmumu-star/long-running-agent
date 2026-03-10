@@ -1,6 +1,51 @@
-# 长时间运行代理框架 (Long-Running Agent Framework)
+# Long Running Agent Framework
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![AI Tool: opencode](https://img.shields.io/badge/AI_Tool-opencode-blue)](https://github.com/opencode-ai/opencode)
+
+**English** | [中文](#中文文档)
+
+> A universal framework for AI agents to work continuously across multiple sessions with auto-run, triple protection, and multiple task templates.
+
+Based on [Anthropic's Engineering Blog](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents).
+
+## Features
+
+- 🔄 **Auto-Run** - Automatic task execution loop without manual intervention
+- 🛡️ **Triple Protection** - Layer protection + Sandbox + Git validation
+- 📝 **Multiple Templates** - Web development, data analysis, research, documentation, etc.
+- 📋 **Problem Recording** - Automatically avoid known issues in future sessions
+- 🎯 **One Task Per Session** - Prevent context overflow
+
+## Quick Start
+
+```bash
+# Copy framework
+cp -r long-running-agent my-project && cd my-project
+
+# Initialize (first time)
+opencode
+> 请阅读 prompts/initializer.md 并按照指示开始工作。
+
+# Auto-run
+./scripts/auto-run.sh
+```
+
+---
+
+## 中文文档
+
+# 长时间运行代理框架
 
 基于 [Anthropic 的工程博客](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) 实现，用于支持 AI 代理在多个会话中持续工作的通用框架。
+
+## 特性
+
+- 🔄 **自动运行** - 无需手动干预，自动循环执行任务
+- 🛡️ **三重保护** - 分层保护 + 沙盒隔离 + Git 变更检测
+- 📝 **多任务模板** - Web开发、数据分析、研究、文档等
+- 📋 **问题记录** - 自动记录已知问题，下次会话规避
+- 🎯 **一次一个** - 防止上下文溢出
 
 ---
 
