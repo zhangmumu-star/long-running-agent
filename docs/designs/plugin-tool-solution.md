@@ -1,8 +1,9 @@
 # 方案选型：LRF 框架的跨项目复用方案
 
-> 日期：2026-05-22
-> 状态：已选型，待实施
+> 日期：2026-05-22（选型），2026-05-24（竞品调研补充）
+> 状态：已选型 + 竞品调研完成，待实施
 > 选定方案：方案 E（opencode Plugin + Custom Tool）
+> 竞品调研：[competitor-landscape.md](./competitor-landscape.md)
 
 ---
 
@@ -365,3 +366,51 @@ opencode
 - [Anthropic Engineering Blog: Effective Harnesses for Long Running Agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
 - [Anthropic: Building Effective Agents](https://anthropic.com/engineering/building-effective-agents)
 - [Claude Agent SDK](https://platform.claude.com/docs/en/agent-sdk/overview)
+
+---
+
+## 竞品调研补充（2026-05-24）
+
+> 详细调研见 [competitor-landscape.md](./competitor-landscape.md)
+
+### 可组合使用的现有插件
+
+| 能力 | 现有插件 | 说明 |
+|------|---------|------|
+| 后台执行 | [opencode-background-agents](https://github.com/kdcokenny/opencode-background-agents) (259 stars) | 异步后台代理，fire-and-forget 委托 |
+| 定时调度 | [opencode-scheduler](https://github.com/different-ai/opencode-scheduler) (368 stars) | Cron 定时执行，防重叠，超时保护 |
+| 记忆持久化 | [opencode-supermemory](https://github.com/supermemoryai/opencode-supermemory) (1.2k stars) | 跨会话持久记忆 |
+| worktree 隔离 | [opencode-worktree](https://github.com/kdcokenny/opencode-worktree) (558 stars) | Git worktree 自动创建/清理 |
+
+### 必须自研的部分
+
+| 能力 | 原因 |
+|------|------|
+| 声明式任务定义（feature_list.json） | 现有插件无此模式 |
+| 三层文件保护（红/黄/绿分层） | 现有插件无文件级保护 |
+| 双 Agent 角色（Initializer + Worker） | 现有插件无角色分离编排 |
+| 任务编排循环（auto-run + 进度检测） | 现有插件无 feature_list 驱动的循环 |
+
+### 可借鉴的架构参考
+
+| 来源 | 借鉴内容 |
+|------|---------|
+| [micode](https://github.com/vtemian/micode) | 三阶段工作流 + 12 Agent 架构、Ledger 跨会话状态 |
+| [conductor](https://github.com/derekbar90/opencode-conductor) | Track 系统（spec.md + plan.md）、Smart Revert |
+| [Taskmaster](https://github.com/eyaltoledano/claude-task-master) | PRD→任务树分解 + `next` / `expand` 命令 |
+| [LangGraph](https://github.com/langchain-ai/langgraph) | Checkpoint 状态快照 + Interrupt 机制 |
+| [Temporal.io](https://temporal.io) | Workflow→Activity 持久执行模型 |
+
+### LRF 的 4 个独特优势
+
+1. **feature_list.json 声明式任务定义** — 每个 feature 有 id + steps + passes 布尔值
+2. **双 Agent 角色分离** — Initializer（规划）vs Worker（执行）
+3. **三层文件保护** — 红/黄/绿分层 + 沙盒 + Git 检测
+4. **会话中断恢复** — feature_list + progress.md + git commit
+
+### 建议的增强方向
+
+- 在 `feature_list.json` 中添加 `depends_on` 功能依赖字段
+- 添加 `core/session_state.json`（类似 LangGraph checkpoint）
+- 将 Git 变更检测升级为 `pre-commit` hook
+- 添加 `event_log.jsonl` 记录结构化事件流
